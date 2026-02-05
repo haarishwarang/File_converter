@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All-in-One File Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>File Converter</h1>
+    <p>Fast • Secure • Free</p>
+
+    <form action="/upload" method="post" enctype="multipart/form-data">
+
+        <label>Choose conversion type</label>
+        <select name="conversion" required>
+            <option value="jpg_to_pdf">JPG / PNG → PDF</option>
+            <option value="word_to_pdf">Word → PDF</option>
+            <option value="pdf_to_word">PDF → Word</option>
+        </select>
+
+        <label style="margin-top:15px; display:block;">Upload files (multiple allowed)</label>
+        <input type="file" name="files" multiple required>
+
+        <button type="submit">Convert & Download</button>
+    </form>
+
+    <div class="footer">
+        © 2026 Bharani Dharan | Built with Flask
+    </div>
+</div>
+
+</body>
+</html>
